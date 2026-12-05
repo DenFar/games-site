@@ -1,84 +1,85 @@
-# Пиксельная аркада
-![Логин](docs/screenshots/login.png)
-![Выбор](docs/screenshots/game_selection.png)
-![Блоки](docs/screenshots/blocks.png)
-![Змейка](docs/screenshots/snake.png)
+# Pixel Arcade
 
-Демо-сайт с двумя браузерными играми и таблицами рекордов:
+![Login](docs/screenshots/login.png)
+![Game selection](docs/screenshots/game_selection.png)
+![Blocks](docs/screenshots/blocks.png)
+![Snake](docs/screenshots/snake.png)
 
-- **Змейка** — классический жанр: собирайте ягоды (розовая +10, золотая +50), змейка растёт и ускоряется.
-- **Блокопад** — игра с падающими блоками: 7 фигур, тень фигуры, превью следующей, уровни каждые 10 рядов.
+A demo website with two browser games and leaderboards:
 
-Обе игры написаны с нуля, со своим оформлением. Вторая игра намеренно называется не «Тетрис»: это зарегистрированная торговая марка, поэтому у нас своё название и свой внешний вид.
+- **Snake** — the classic genre: collect berries (pink +10, golden +50); the snake grows and speeds up.
+- **Blockfall** — a falling-blocks game: 7 pieces, ghost piece, next-piece preview, a new level every 10 lines.
 
-Вход: регистрация по email и паролю **или** «Войти через Google» (без регистрации). Счёт сохраняется только для вошедших пользователей; в таблице рекордов показывается лучший результат каждого игрока (топ-10 для каждой игры).
+Both games are written from scratch with their own look. The second game is deliberately not called "Tetris": that is a registered trademark, so it has its own name and design.
 
-## Технологии
+Sign-in: register with email and password **or** "Sign in with Google" (no registration needed). Scores are saved only for signed-in users; each leaderboard shows the best result of each player (top 10 per game).
 
-- **Node.js 22.13+** и **Express** — сервер и API.
-- **SQLite** через встроенный модуль `node:sqlite` — без внешней базы и без компиляции.
-- **Google Identity Services** — кнопка «Войти через Google»; сервер проверяет подпись токена через `google-auth-library`. Нужен только Client ID, секрет клиента не используется.
-- Фронтенд — обычный HTML/CSS/JS и `<canvas>`, без сборки.
+## Tech stack
 
-## Запуск
+- **Node.js 22.13+** and **Express** — server and API.
+- **SQLite** via the built-in `node:sqlite` module — no external database and no native compilation.
+- **Google Identity Services** — the "Sign in with Google" button; the server verifies the token signature with `google-auth-library`. Only the Client ID is needed; the client secret is not used.
+- Frontend — plain HTML/CSS/JS and `<canvas>`, no build step.
+
+## Getting started
 
 ```bash
 npm install
-cp .env.example .env    # затем впишите свой GOOGLE_CLIENT_ID
+cp .env.example .env    # then set your GOOGLE_CLIENT_ID
 npm start
 ```
 
-Откройте http://localhost:3000. Без `GOOGLE_CLIENT_ID` сайт тоже работает: кнопка Google скрыта, а вход по email доступен.
+Open http://localhost:3000. The site also works without `GOOGLE_CLIENT_ID`: the Google button is hidden and email sign-in is available.
 
-## Настройка «Войти через Google»
+## Setting up "Sign in with Google"
 
-1. Откройте [Google Cloud Console](https://console.cloud.google.com/) и создайте проект (или выберите существующий).
-2. Перейдите в **Google Auth Platform** (раньше «APIs & Services → OAuth consent screen») и заполните экран согласия: название приложения, email поддержки, тип аудитории **External**. Пока приложение в режиме тестирования, добавьте свой Google-аккаунт в список тестовых пользователей.
-3. Откройте **Clients** (или «Credentials → Create credentials → OAuth client ID»), выберите тип **Web application**.
-4. В **Authorized JavaScript origins** добавьте адрес сайта. Для локального запуска нужны оба:
+1. Open the [Google Cloud Console](https://console.cloud.google.com/) and create a project (or select an existing one).
+2. Go to **Google Auth Platform** (formerly "APIs & Services → OAuth consent screen") and fill in the consent screen: app name, support email, audience type **External**. While the app is in testing mode, add your Google account to the list of test users.
+3. Open **Clients** (or "Credentials → Create credentials → OAuth client ID") and choose **Web application**.
+4. Under **Authorized JavaScript origins**, add the site address. For local development you need both:
    - `http://localhost`
    - `http://localhost:3000`
-   
-   Для сайта в интернете — его адрес с `https://`, например `https://games.example.com`.
-   Поле **Authorized redirect URIs** заполнять не нужно.
-5. Скопируйте **Client ID** (вида `1234-abc.apps.googleusercontent.com`) в файл `.env`:
+
+   For a public site, use its `https://` address, e.g. `https://games.example.com`.
+   The **Authorized redirect URIs** field can be left empty.
+5. Copy the **Client ID** (looks like `1234-abc.apps.googleusercontent.com`) into `.env`:
    ```
    GOOGLE_CLIENT_ID=1234-abc.apps.googleusercontent.com
    ```
-6. Перезапустите сервер (`npm start`). На странице входа появится кнопка Google.
+6. Restart the server (`npm start`). The Google button will appear on the sign-in page.
 
-Если при входе по email и через Google указан один и тот же подтверждённый адрес, аккаунты объединяются, и рекорды остаются общими.
+If the same verified email address is used for both email and Google sign-in, the accounts are merged and share their scores.
 
-## Настройки (.env)
+## Configuration (.env)
 
-| Переменная | Назначение | По умолчанию |
+| Variable | Purpose | Default |
 |---|---|---|
-| `GOOGLE_CLIENT_ID` | Client ID для входа через Google | пусто (кнопка скрыта) |
-| `PORT` | Порт сервера | `3000` |
-| `DB_PATH` | Файл базы SQLite | `./data/games.db` |
-| `COOKIE_SECURE` | `1`, если сайт работает по HTTPS | `0` |
+| `GOOGLE_CLIENT_ID` | Client ID for Google sign-in | empty (button hidden) |
+| `PORT` | Server port | `3000` |
+| `DB_PATH` | SQLite database file | `./data/games.db` |
+| `COOKIE_SECURE` | `1` if the site is served over HTTPS | `0` |
 
-## Устройство
+## Project structure
 
 ```
-server.js          API: регистрация, вход, Google, сессии, рекорды
-public/index.html  интерфейс (вход, меню, игра, рекорды)
-public/app.js      роутинг, авторизация, отправка счёта
-public/snake.js    Змейка
-public/blocks.js   Блокопад
-public/style.css   оформление
+server.js          API: registration, sign-in, Google, sessions, scores
+public/index.html  UI (sign-in, menu, game, leaderboards)
+public/app.js      routing, auth, score submission
+public/snake.js    Snake
+public/blocks.js   Blockfall
+public/style.css   styles
 ```
 
 API:
 
 - `POST /api/register` `{name, email, password}`
 - `POST /api/login` `{email, password}`
-- `POST /api/auth/google` `{credential}` — ID-токен от Google
+- `POST /api/auth/google` `{credential}` — Google ID token
 - `POST /api/logout`, `GET /api/me`
-- `POST /api/scores` `{game: "snake" | "blocks", score}` — только для вошедших
-- `GET /api/leaderboard/:game` — топ-10
+- `POST /api/scores` `{game: "snake" | "blocks", score}` — signed-in users only
+- `GET /api/leaderboard/:game` — top 10
 
-## Ограничения демо-версии
+## Demo limitations
 
-- Счёт считается в браузере, поэтому знающий человек может отправить поддельный результат. Для настоящего сайта нужна проверка на сервере (например, запись ходов и их повтор).
-- Нет восстановления пароля и подтверждения email.
+- Scores are calculated in the browser, so a knowledgeable user could submit a fake result. A production site would need server-side validation (e.g. recording and replaying moves).
+- No password reset or email verification.
