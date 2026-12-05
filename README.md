@@ -1,8 +1,9 @@
 # Пиксельная аркада
-![Логин](D:\Projects\00001\games-site\games-site\docs\screenshots\login.png)
-![Выбор](D:\Projects\00001\games-site\games-site\docs\screenshots\game_selection.png)
-![Блоки](D:\Projects\00001\games-site\games-site\docs\screenshots\blocks.png)
-![Змейка](D:\Projects\00001\games-site\games-site\docs\screenshots\snake.png)
+![Логин](docs/screenshots/login.png)
+![Выбор](docs/screenshots/game_selection.png)
+![Блоки](docs/screenshots/blocks.png)
+![Змейка](docs/screenshots/snake.png)
+
 Демо-сайт с двумя браузерными играми и таблицами рекордов:
 
 - **Змейка** — классический жанр: собирайте ягоды (розовая +10, золотая +50), змейка растёт и ускоряется.
