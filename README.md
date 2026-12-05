@@ -10,6 +10,8 @@ A demo website with two browser games and leaderboards:
 - **Snake** — the classic genre: collect berries (pink +10, golden +50); the snake grows and speeds up.
 - **Blockfall** — a falling-blocks game: 7 pieces, ghost piece, next-piece preview, a new level every 10 lines.
 
+> Built end-to-end with [Claude Code](https://claude.com/claude-code) (AI-assisted "vibe coding"): I set the requirements, reviewed the result, set up Google OAuth and published the project.
+
 Both games are written from scratch with their own look. The second game is deliberately not called "Tetris": that is a registered trademark, so it has its own name and design.
 
 Sign-in: register with email and password **or** "Sign in with Google" (no registration needed). Scores are saved only for signed-in users; each leaderboard shows the best result of each player (top 10 per game).
