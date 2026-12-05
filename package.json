@@ -1,0 +1,16 @@
+{
+  "name": "games-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Демо-сайт с двумя браузерными играми, входом через Google и таблицами рекордов",
+  "main": "server.js",
+  "type": "commonjs",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning --env-file-if-exists=.env server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "google-auth-library": "^9.15.0"
+  }
+}

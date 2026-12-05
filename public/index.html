@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <title>Пиксельная аркада</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%2316162a'/><rect x='3' y='3' width='4' height='4' fill='%2334d399'/><rect x='9' y='3' width='4' height='4' fill='%23f472b6'/><rect x='3' y='9' width='4' height='4' fill='%2360a5fa'/><rect x='9' y='9' width='4' height='4' fill='%23fbbf24'/></svg>">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="#/" class="logo"><span class="logo-dots"><i></i><i></i><i></i><i></i></span>Пиксельная аркада</a>
+    <nav id="nav" hidden>
+      <a href="#/">Игры</a>
+      <a href="#/records">Рекорды</a>
+    </nav>
+    <div id="userbox" hidden>
+      <img id="user-avatar" alt="" referrerpolicy="no-referrer" hidden>
+      <span id="user-name"></span>
+      <button id="logout-btn" class="btn btn-ghost btn-sm">Выйти</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Вход / регистрация -->
+    <section id="view-auth" class="view" hidden>
+      <div class="auth-card">
+        <h1>Добро пожаловать!</h1>
+        <p class="muted">Войдите, чтобы играть и попасть в таблицу рекордов.</p>
+
+        <div id="google-block">
+          <div id="google-btn"></div>
+          <div class="divider"><span>или по email</span></div>
+        </div>
+
+        <div class="tabs">
+          <button class="tab active" data-tab="login">Вход</button>
+          <button class="tab" data-tab="register">Регистрация</button>
+        </div>
+
+        <form id="login-form" class="form">
+          <label>Email<input type="email" name="email" required autocomplete="email"></label>
+          <label>Пароль<input type="password" name="password" required autocomplete="current-password"></label>
+          <button class="btn btn-primary" type="submit">Войти</button>
+        </form>
+
+        <form id="register-form" class="form" hidden>
+          <label>Имя в рекордах<input type="text" name="name" required minlength="2" maxlength="40" autocomplete="nickname"></label>
+          <label>Email<input type="email" name="email" required autocomplete="email"></label>
+          <label>Пароль<input type="password" name="password" required minlength="6" autocomplete="new-password"></label>
+          <button class="btn btn-primary" type="submit">Зарегистрироваться</button>
+        </form>
+        <p id="auth-error" class="error" hidden></p>
+        <p id="google-missing" class="hint" hidden>Вход через Google появится, когда на сервере будет задан GOOGLE_CLIENT_ID.</p>
+      </div>
+    </section>
+
+    <!-- Выбор игры -->
+    <section id="view-menu" class="view" hidden>
+      <h1 class="page-title">Во что сыграем?</h1>
+      <div class="game-cards">
+        <a class="game-card" href="#/snake">
+          <canvas class="preview" id="preview-snake" width="240" height="160"></canvas>
+          <h2>Змейка</h2>
+          <p>Собирайте ягоды, растите и не врезайтесь в себя.</p>
+          <p class="best">Ваш рекорд: <b data-best="snake">—</b></p>
+        </a>
+        <a class="game-card" href="#/blocks">
+          <canvas class="preview" id="preview-blocks" width="240" height="160"></canvas>
+          <h2>Блокопад</h2>
+          <p>Складывайте падающие фигуры и собирайте целые ряды.</p>
+          <p class="best">Ваш рекорд: <b data-best="blocks">—</b></p>
+        </a>
+      </div>
+    </section>
+
+    <!-- Игра -->
+    <section id="view-game" class="view" hidden>
+      <div class="game-layout">
+        <div class="game-main">
+          <div class="game-head">
+            <h1 id="game-title"></h1>
+            <div class="stats" id="game-stats"></div>
+          </div>
+          <div class="board-wrap">
+            <canvas id="game-canvas"></canvas>
+            <div id="overlay" class="overlay">
+              <div class="overlay-box">
+                <h2 id="overlay-title"></h2>
+                <p id="overlay-text"></p>
+                <button id="overlay-btn" class="btn btn-primary"></button>
+              </div>
+            </div>
+          </div>
+          <div class="touch" id="touch-controls"></div>
+        </div>
+        <aside class="game-side">
+          <div class="panel" id="next-panel" hidden>
+            <h3>Следующая</h3>
+            <canvas id="next-canvas" width="120" height="96"></canvas>
+          </div>
+          <div class="panel">
+            <h3>Управление</h3>
+            <div id="help" class="help"></div>
+          </div>
+          <div class="panel">
+            <h3>Топ-10</h3>
+            <ol id="side-board" class="board-list"></ol>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Рекорды -->
+    <section id="view-records" class="view" hidden>
+      <h1 class="page-title">Таблицы рекордов</h1>
+      <div class="records">
+        <div class="panel">
+          <h2>Змейка</h2>
+          <ol class="board-list big" data-board="snake"></ol>
+        </div>
+        <div class="panel">
+          <h2>Блокопад</h2>
+          <ol class="board-list big" data-board="blocks"></ol>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="/snake.js"></script>
+  <script src="/blocks.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
